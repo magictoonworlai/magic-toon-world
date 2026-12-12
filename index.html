@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Magic Toon World AI | Cartoon Stories</title>
+
+<meta name="description" content="Discover amazing AI cartoon stories, funny adventures, mystery stories and animated entertainment.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f7fc;
+  color: #24213a;
+  line-height: 1.6;
+}
+
+header {
+  background: #211b3d;
+  color: white;
+  padding: 17px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  color: #ffcf70;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #ffcf70;
+}
+
+.hero {
+  padding: 75px 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, #352568, #7651d5, #c35cc9);
+}
+
+.hero h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 16px;
+  max-width: 550px;
+  margin: auto;
+  color: #f1eaff;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 25px;
+  border-radius: 30px;
+  background: #ffcf70;
+  color: #292044;
+  text-decoration: none;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 45px 20px;
+}
+
+.section-title {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 22px;
+}
+
+.search-box {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.filter-btn {
+  padding: 9px 16px;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  background: white;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: #6345b7;
+  color: white;
+  border-color: #6345b7;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.story-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px #211b3d12;
+  transition: transform .2s;
+}
+
+.story-card:hover {
+  transform: translateY(-5px);
+}
+
+.story-image {
+  height: 155px;
+  display: grid;
+  place-items: center;
+  font-size: 65px;
+}
+
+.purple { background: linear-gradient(135deg,#bca5ff,#6842b7); }
+.orange { background: linear-gradient(135deg,#ffd49a,#ed7952); }
+.blue { background: linear-gradient(135deg,#a9d9ff,#4676c9); }
+.pink { background: linear-gradient(135deg,#ffb8d5,#b65bd4); }
+.green { background: linear-gradient(135deg,#b7edba,#48a88b); }
+.yellow { background: linear-gradient(135deg,#fff0a7,#edbd52); }
+
+.story-info {
+  padding: 18px;
+}
+
+.story-info h3 {
+  margin-bottom: 7px;
+}
+
+.story-info p {
+  color: #777;
+  font-size: 14px;
+}
+
+.read-btn {
+  margin-top: 13px;
+  padding: 9px 17px;
+  border: none;
+  background: #6345b7;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.about {
+  background: white;
+  padding: 35px 20px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.about p {
+  color: #777;
+  max-width: 650px;
+  margin: 12px auto;
+}
+
+.contact {
+  text-align: center;
+  padding: 40px 20px;
+  background: #eee9fa;
+}
+
+.contact a {
+  color: #6345b7;
+  font-weight: bold;
+  margin: 10px;
+  display: inline-block;
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  background: #211b3d;
+  color: white;
+  font-size: 13px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000a;
+  z-index: 10;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 25px;
+}
+
+@media(max-width: 600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 60px 18px;
+  }
+
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🦊 Magic Toon World AI</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#stories">Stories</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Welcome to Magic Toon World AI!</h1>
+
+  <p>
+    Enter a magical world of AI cartoons, funny adventures,
+    mystery stories and amazing entertainment.
+  </p>
+
+  <a href="#stories" class="btn">Explore Stories →</a>
+</section>
+
+<main>
+<section class="container" id="stories">
+
+  <h2 class="section-title">Explore Our Stories ✨</h2>
+
+  <p class="subtitle">
+    Discover your favourite cartoon adventures.
+  </p>
+
+  <input
+    type="text"
+    id="search"
+    class="search-box"
+    placeholder="🔍 Search your favourite story..."
+  >
+
+  <div class="filters">
+    <button class="filter-btn active" data-category="All">All</button>
+    <button class="filter-btn" data-category="Funny">Funny</button>
+    <button class="filter-btn" data-category="Adventure">Adventure</button>
+    <button class="filter-btn" data-category="Mystery">Mystery</button>
+    <button class="filter-btn" data-category="Educational">Educational</button>
+  </div>
+
+  <div class="story-grid" id="storyGrid">
+
+    <article class="story-card" data-category="Funny">
+      <div class="story-image orange">🦁</div>
+      <div class="story-info">
+        <h3>Sheru's Funny Adventure</h3>
+        <p>A rich lion enters a hilarious adventure!</p>
+        <button class="read-btn"
+          onclick="openStory(0)">Read Story</button>
+      </div>
+    </article>
+
+    <article class="story-card" data-category="Mystery">
+      <div class="story-image purple">🔮</div>
+      <div class="story-info">
+        <h3>The Mysterious Door</h3>
+        <p>A strange door hides an unbelievable secret.</p>
+        <button class="read-btn"
+          onclick="openStory(1)">Read Story</button>
+      </div>
+    </article>
+
+    <article class="story-card" data-category="Adventure">
+      <div class="story-image blue">🚀</div>
+      <div class="story-info">
+        <h3>Journey to Space</h3>
+        <p>Two friends explore a magical universe.</p>
+        <button class="read-btn"
+          onclick="openStory(2)">Read Story</button>
+      </div>
+    </article>
+
+    <article class="story-card" data-category="Educational">
+      <div class="story-image green">🧪</div>
+      <div class="story-info">
+        <h3>The Science Cartoon</h3>
+        <p>Learn science through an exciting cartoon.</p>
+        <button class="read-btn"
+          onclick="openStory(3)">Read Story</button>
+      </div>
+    </article>
+
+    <article class="story-card" data-category="Funny">
+      <div class="story-image pink">🐻</div>
+      <div class="story-info">
+        <h3>The Funny Bear</h3>
+        <p>A funny bear makes a big mistake.</p>
+        <button class="read-btn"
+          onclick="openStory(4)">Read Story</button>
+      </div>
+    </article>
+
+    <article class="story-card" data-category="Mystery">
+      <div class="story-image yellow">🌙</div>
+      <div class="story-info">
+        <h3>The Midnight Mystery</h3>
+        <p>Discover what happens after midnight.</p>
+        <button class="read-btn"
+          onclick="openStory(5)">Read Story</button>
+      </div>
+    </article>
+
+  </div>
+
+  <p id="noResults" style="display:none;text-align:center;padding:20px;">
+    No stories found. Try another search!
+  </p>
+
+</section>
+
+<section class="container" id="about">
+  <div class="about">
+    <h2>About Magic Toon World AI 🦊</h2>
+
+    <p>
+      Magic Toon World AI is an entertainment platform
+      dedicated to AI cartoon stories, animation,
+      funny videos and creative adventures.
+    </p>
+
+    <p>
+      Our mission is to make entertainment magical
+      for everyone!
+    </p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Join Our Cartoon World!</h2>
+
+  <p>Watch our latest cartoon videos on YouTube.</p>
+
+  <a href="https://youtube.com/@magictoonworld-b1s?si=eOax0kSFre57im71"
+     target="_blank">▶ Visit YouTube</a>
+
+  <a href="https://magictoonworldai.blogspot.com/"
+     target="_blank">🌐 Visit Our Blog</a>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Magic Toon World AI. All Rights Reserved.</p>
+  <p>Made with ❤️ and Creativity</p>
+</footer>
+
+<!-- Story popup -->
+
+<div class="modal" id="storyModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeStory()">×</span>
+    <h2 id="modalTitle"></h2>
+    <p id="modalText" style="margin-top:15px;white-space:pre-line;"></p>
+  </div>
+</div>
+
+<script>
+
+const stories = [
+  {
+    title: "Sheru's Funny Adventure",
+    text: "Once upon a time, Sheru was walking through a luxury shopping mall. Suddenly, he saw a giant golden banana! He wanted to buy it, but something unexpected happened. The banana started rolling towards him! Sheru slipped and everyone started laughing. The end!"
+  },
+  {
+    title: "The Mysterious Door",
+    text: "One night, a little boy discovered a mysterious door inside his house. Nobody knew where it led. He opened the door and saw a magical world full of stars. But there was one secret waiting for him..."
+  },
+  {
+    title: "Journey to Space",
+    text: "Two best friends built a small rocket. They travelled into space and discovered a beautiful planet. There they met friendly aliens who invited them to explore their world."
+  },
+  {
+    title: "The Science Cartoon",
+    text: "A curious student entered a magical laboratory. A friendly scientist taught him about atoms, energy and exciting experiments. Learning science became a wonderful adventure!"
+  },
+  {
+    title: "The Funny Bear",
+    text: "A hungry bear found a giant honey pot. He tried to open it, but the lid was stuck! After many funny attempts, his little friend helped him open it."
+  },
+  {
+    title: "The Midnight Mystery",
+    text: "At midnight, a mysterious light appeared near an old tree. A brave girl followed it and discovered a secret hidden underground. What was waiting there? A surprising adventure!"
+  }
+];
+
+function openStory(index) {
+  document.getElementById("modalTitle").textContent =
+    stories[index].title;
+
+  document.getElementById("modalText").textContent =
+    stories[index].text;
+
+  document.getElementById("storyModal").style.display =
+    "flex";
+}
+
+function closeStory() {
+  document.getElementById("storyModal").style.display =
+    "none";
+}
+
+// Category filters
+
+let selectedCategory = "All";
+
+const filterButtons =
+  document.querySelectorAll(".filter-btn");
+
+function filterStories() {
+  const search = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  const cards =
+    document.querySelectorAll(".story-card");
+
+  let visible = 0;
+
+  cards.forEach(card => {
+    const matchesCategory =
+      selectedCategory === "All" ||
+      card.dataset.category === selectedCategory;
+
+    const matchesSearch =
+      card.textContent.toLowerCase().includes(search);
+
+    if (matchesCategory && matchesSearch) {
+      card.style.display = "block";
+      visible++;
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  document.getElementById("noResults").style.display =
+    visible === 0 ? "block" : "none";
+}
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(btn =>
+      btn.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    selectedCategory = button.dataset.category;
+
+    filterStories();
+  });
+});
+
+document.getElementById("search")
+  .addEventListener("input", filterStories);
+
+// Close popup by clicking outside
+
+document.getElementById("storyModal")
+  .addEventListener("click", function(event) {
+    if (event.target === this) {
+      closeStory();
+    }
+  });
+
+</script>
+
+</body>
+</html>
